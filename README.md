@@ -1,4 +1,3 @@
-# Tariften BPMN’e
 
 Gemini API kullanarak doğal dildeki iş süreci tariflerinden BPMN diyagramları üreten bir proje.
 
