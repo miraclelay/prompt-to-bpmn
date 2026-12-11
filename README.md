@@ -19,7 +19,4 @@ Kullanıcı, sürecin adımlarını, onay koşullarını ve olası sonuçların�
 - **Gemini API** — Doğal dildeki süreç tarifinden model üretimi
 - **BPMN** — İş sürecindeki görevlerin, kararların ve akışların modellenmesi
 
-## Yol haritası
 
-- [ ] Doğal dildeki gereksinimlerden low-code ERP ekranları üretmek
-- [ ] Üretilen ekranları ilgili BPMN görevleriyle eşleştirmek
