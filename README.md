@@ -12,7 +12,7 @@ Kullanıcı, sürecin adımlarını, onay koşullarını ve olası sonuçların�
 
 ### Üretilen BPMN diyagramı
 
-![Yönetici onayı, tutar kontrolü ve finans onayı adımlarını gösteren satın alma talebi BPMN diyagramı](examples/purchase-request/diagram.png)
+![Satın alma onay süreci](diagram.png)
 
 ## Kullanılan teknolojiler
 
