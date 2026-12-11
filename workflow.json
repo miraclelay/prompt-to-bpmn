@@ -1,0 +1,133 @@
+{
+  "title": "Satın Alma Talep ve Onay Süreci",
+  "form_fields": [
+    {
+      "label": "Talep başlığı",
+      "key": "talep_basligi",
+      "field_type": "text"
+    },
+    {
+      "label": "Talep eden",
+      "key": "talep_eden",
+      "field_type": "text"
+    },
+    {
+      "label": "Departman",
+      "key": "departman",
+      "field_type": "select"
+    },
+    {
+      "label": "Masraf merkezi",
+      "key": "masraf_merkezi",
+      "field_type": "select"
+    },
+    {
+      "label": "İhtiyaç tarihi",
+      "key": "ihtiyac_tarihi",
+      "field_type": "date"
+    },
+    {
+      "label": "Öncelik",
+      "key": "oncelik",
+      "field_type": "select"
+    },
+    {
+      "label": "Gerekçe",
+      "key": "gerekce",
+      "field_type": "textarea"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "startEvent_1",
+      "label": "Satın Alma Talebi Başlatıldı",
+      "kind": "startEvent"
+    },
+    {
+      "id": "userTask_1",
+      "label": "Departman Yöneticisi Onayı",
+      "kind": "userTask"
+    },
+    {
+      "id": "exclusiveGateway_1",
+      "label": "Yönetici Onayladı mı?",
+      "kind": "exclusiveGateway"
+    },
+    {
+      "id": "exclusiveGateway_2",
+      "label": "Tutar 50.000 TRY Üzerinde mi?",
+      "kind": "exclusiveGateway"
+    },
+    {
+      "id": "userTask_2",
+      "label": "Finans Onayı",
+      "kind": "userTask"
+    },
+    {
+      "id": "exclusiveGateway_3",
+      "label": "Finans Onayladı mı?",
+      "kind": "exclusiveGateway"
+    },
+    {
+      "id": "endEvent_1",
+      "label": "Talep Onaylandı",
+      "kind": "endEvent"
+    },
+    {
+      "id": "endEvent_2",
+      "label": "Talep Reddedildi",
+      "kind": "endEvent"
+    }
+  ],
+  "edges": [
+    {
+      "source": "startEvent_1",
+      "target": "userTask_1",
+      "label": "Talep Gönderildi"
+    },
+    {
+      "source": "userTask_1",
+      "target": "exclusiveGateway_1",
+      "label": "Değerlendirildi"
+    },
+    {
+      "source": "exclusiveGateway_1",
+      "target": "exclusiveGateway_2",
+      "label": "Onaylandı"
+    },
+    {
+      "source": "exclusiveGateway_1",
+      "target": "endEvent_2",
+      "label": "Reddedildi"
+    },
+    {
+      "source": "exclusiveGateway_2",
+      "target": "userTask_2",
+      "label": "> 50.000 TRY"
+    },
+    {
+      "source": "exclusiveGateway_2",
+      "target": "endEvent_1",
+      "label": "<= 50.000 TRY"
+    },
+    {
+      "source": "userTask_2",
+      "target": "exclusiveGateway_3",
+      "label": "Değerlendirildi"
+    },
+    {
+      "source": "exclusiveGateway_3",
+      "target": "endEvent_1",
+      "label": "Onaylandı"
+    },
+    {
+      "source": "exclusiveGateway_3",
+      "target": "endEvent_2",
+      "label": "Reddedildi"
+    }
+  ],
+  "open_questions": [
+    "Finans onayından sonra bütçe yetersiz kalırsa süreç nasıl işleyecektir?",
+    "50.000 TRY sınırındaki tutarlar için KDV dahil mi hariç mi baz alınacaktır?"
+  ]
+}

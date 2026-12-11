@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Workflow" targetNamespace="urn:generated-workflow">
+  <bpmn:process id="Workflow" name="Tedarikçi Faturası Giriş Süreci" isExecutable="false">
+    <bpmn:startEvent id="Node_1" name="Fatura Bilgilerini Gönder" />
+    <bpmn:serviceTask id="Node_2" name="Mükerrerlik Kontrolü Yap" />
+    <bpmn:exclusiveGateway id="Node_3" name="Fatura Mevcut mu?" />
+    <bpmn:userTask id="Node_4" name="Mükerrer Fatura Uyarısını Görüntüle" />
+    <bpmn:serviceTask id="Node_5" name="Yeni Faturayı Kaydet" />
+    <bpmn:userTask id="Node_6" name="Başarı Sonuç Ekranını Görüntüle" />
+    <bpmn:endEvent id="Node_7" name="Süreç Sonu" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Node_1" targetRef="Node_2" name="Gönder" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Node_2" targetRef="Node_3" name="Kontrol Edildi" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Node_3" targetRef="Node_4" name="Eşleşen kayıt var" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Node_3" targetRef="Node_5" name="Eşleşen kayıt yok" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Node_5" targetRef="Node_6" name="Kayıt oluşturuldu" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Node_4" targetRef="Node_7" name="İşlem sonlandırıldı" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Node_6" targetRef="Node_7" name="İşlem tamamlandı" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Workflow">
+    <bpmndi:BPMNPlane id="Plane_Workflow" bpmnElement="Workflow">
+      <bpmndi:BPMNShape id="Node_1_di" bpmnElement="Node_1">
+        <dc:Bounds x="342" y="40" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Node_2_di" bpmnElement="Node_2">
+        <dc:Bounds x="220" y="200" width="280" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Node_3_di" bpmnElement="Node_3">
+        <dc:Bounds x="335" y="360" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Node_4_di" bpmnElement="Node_4">
+        <dc:Bounds x="40" y="520" width="280" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Node_5_di" bpmnElement="Node_5">
+        <dc:Bounds x="400" y="520" width="280" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Node_6_di" bpmnElement="Node_6">
+        <dc:Bounds x="400" y="680" width="280" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Node_7_di" bpmnElement="Node_7">
+        <dc:Bounds x="162" y="680" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="360" y="76" />
+        <di:waypoint x="360" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="335" y="54" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="360" y="286" />
+        <di:waypoint x="360" y="360" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="335" y="264" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="360" y="410" />
+        <di:waypoint x="360" y="465" />
+        <di:waypoint x="180" y="465" />
+        <di:waypoint x="180" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="245" y="388" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="360" y="410" />
+        <di:waypoint x="360" y="465" />
+        <di:waypoint x="540" y="465" />
+        <di:waypoint x="540" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="425" y="388" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="540" y="606" />
+        <di:waypoint x="540" y="680" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="515" y="584" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="180" y="606" />
+        <di:waypoint x="180" y="680" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="155" y="584" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="680" y="723" />
+        <di:waypoint x="760" y="723" />
+        <di:waypoint x="760" y="698" />
+        <di:waypoint x="198" y="698" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="701" width="50" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
